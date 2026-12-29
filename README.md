@@ -4,7 +4,7 @@
 
 A fictional assembly line can inspect eight parts at the end of each shift. Shift 49 has 18 defective parts. At least ten will escape inspection. Shift 61 has only five. Its three spare slots arrive too late to help.
 
-[Read the SQL](rank.sql) · [Audit each shift](results/shifts.csv) · [Compare 25 budgets](results/budgets.csv) · [中文说明](ZH.md)
+[Read the SQL](rank.sql) · [Audit each shift](results/shifts.csv) · [Compare 25 budgets](results/budgets.csv) · [Model comparison](ml/README.md) · [中文说明](ZH.md)
 
 ![Inspection capacity over 24 shifts. Of 216 defective parts, 172 fit within the limits and 44 exceed them. Twenty slots cannot transfer to busier shifts.](results/capacity.svg)
 
@@ -25,9 +25,15 @@ Of the 117 misses under the adjusted rule, 44 are unavoidable at this capacity. 
 
 Increasing the limit from 8 to 12 costs **96 more checks** and catches **18 more defects** with the adjusted rule. [Inspect the full budget sweep](results/budgets.csv) before choosing a cutoff.
 
+## Would a trained model do better?
+
+On the original run, logistic regression chose exactly the same 192 parts as the station rule. Across **32 new simulated runs** with eight slots per shift, the model won five times, tied 19 times and lost eight times. It replaced 118 inspections, gaining 19 defects and losing 21. The simpler rule needs no historical defect labels.
+
+[Replay the decision over the eighth slot](ml/README.md) or inspect the [per-seed results](ml/paired.csv). The comparison keeps the two input measurements fixed and trains on earlier shifts only.
+
 ## Reproduce the result
 
-Use Python 3.12 with SQLite 3.37 or newer. Everything runs locally with the standard library.
+Use Python 3.12 with SQLite 3.37 or newer. The baseline below runs locally with the standard library. The [optional classifier](ml/README.md#reproduce) uses scikit-learn.
 
 ```sh
 git clone https://github.com/Senhong-Wang/shiftcheck.git
@@ -52,6 +58,6 @@ The [tests](test_shiftcheck.py) check split boundaries, unseen stations, duplica
 
 ## Limits
 
-This is a synthetic decision experiment with two ranking heuristics. The simulator makes high force informative by design. All outcomes are known for scoring, inspections are assumed perfect, every defect has equal cost and slots expire each shift. A real line may lack labels on unchecked parts and may need decisions before a shift ends. The numbers describe this simulation only.
+The simulator makes high force informative by design. All outcomes are known for scoring, inspections are assumed perfect, every defect has equal cost and slots expire each shift. A real line may lack labels on unchecked parts and may need decisions before a shift ends. The numbers describe this simulation only.
 
 Developed with AI coding assistance. The simulator, ranking query, tests and reports are included for inspection.
