@@ -4,7 +4,7 @@
 
 A fictional assembly line can inspect eight parts at the end of each shift. Shift 49 has 18 defective parts. At least ten will escape inspection. Shift 61 has only five. Its three spare slots arrive too late to help.
 
-[Read the SQL](rank.sql) · [Audit each shift](results/shifts.csv) · [Compare 25 budgets](results/budgets.csv) · [Model comparison](ml/README.md) · [中文说明](ZH.md)
+[**Try the inspection planner**](https://senhong-wang.github.io/shiftcheck/) · [Read the SQL](rank.sql) · [Audit each shift](results/shifts.csv) · [Model comparison](ml/README.md) · [中文说明](ZH.md)
 
 ![Inspection capacity over 24 shifts. Of 216 defective parts, 172 fit within the limits and 44 exceed them. Twenty slots cannot transfer to busier shifts.](results/capacity.svg)
 
@@ -23,7 +23,7 @@ Two presses have different normal operating forces. The simplest rule sorts by p
 
 Of the 117 misses under the adjusted rule, 44 are unavoidable at this capacity. The remaining 73 measure the gap to perfect ordering. Some defects leave no signal in the force measurement, so that gap is an upper bound on potential improvement.
 
-Increasing the limit from 8 to 12 costs **96 more checks** and catches **18 more defects** with the adjusted rule. Even with 288 checks for 216 defects, 15 defects exceed their own shift's limit. [Inspect the full budget sweep](results/budgets.csv) before choosing a cutoff.
+Increasing the limit from 8 to [12 per shift](https://senhong-wang.github.io/shiftcheck/?slots=12) costs **96 more checks** and catches **18 more defects** with the adjusted rule. Even with 288 checks for 216 defects, 15 defects exceed their own shift's limit. [Inspect the full budget sweep](results/budgets.csv) before choosing a cutoff.
 
 ## Would a trained model do better?
 
