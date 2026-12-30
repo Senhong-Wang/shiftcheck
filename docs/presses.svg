@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="406" height="150" viewBox="0 0 406 150" fill="none">
+  <title>Two presses on a simulated assembly line</title>
+  <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".9" fill="#b9cdd0"/>
+    </pattern>
+    <pattern id="rollers" width="16" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="7" r="4" fill="white" stroke="#54717a"/>
+      <circle cx="8" cy="7" r="1.25" fill="#54717a"/>
+    </pattern>
+    <pattern id="warning" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)">
+      <path d="M2 0v8" stroke="#e37437" stroke-width="4"/>
+    </pattern>
+    <g id="part" stroke="#174853" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M-15 0v-7l6-3h24l-6 3H-15" fill="#effdfa"/>
+      <path d="M-15-7H9v7h-24z" fill="#80dfc5"/>
+      <path d="M9 0l6-3v-7L9-7z" fill="#0c907a"/>
+      <path d="M-8-7v3h10v-3" stroke-width="1"/>
+    </g>
+    <g id="post" stroke="#204956" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M37 106V42h13v64" fill="#d2e3e5"/>
+      <path d="M50 106V42l8-5v69" fill="#9ebcc2"/>
+      <path d="M40 95V58m4 37V58" stroke="#65838c" stroke-width="1"/>
+      <path d="M34 105v-7h18v7" fill="#e1edef"/>
+    </g>
+    <g id="press" stroke="#204956" stroke-width="1.6" stroke-linejoin="round">
+      <use href="#post"/><use href="#post" transform="translate(-94)"/>
+      <path d="M-13 25V11l9-4h21v18" fill="#b2cfd2"/>
+      <path d="M-13 11h22v14h-22z" fill="#fff"/>
+      <path d="M9 11l8-4v14l-8 4" fill="#80a7af"/>
+      <rect x="29" y="12" width="8" height="15" rx="3" fill="#68dab6"/>
+      <path d="M29 19h8"/>
+      <path d="M-22 52v9l6 4h31l6-4v-9" fill="#bed5d8"/>
+      <path d="M-9 65H8v12H-9z" fill="#f3f9f9"/>
+      <path d="M4 65v12" stroke="#7899a1" stroke-width="4"/>
+      <rect x="-21" y="76" width="42" height="8" rx="1" fill="#50747c"/>
+      <path d="M-17 84h34v5h-34z" fill="#d7e6ea"/>
+      <path d="M-60 26l12-6H63l-11 6" fill="#faffff"/>
+      <path d="M51 53l12-7V20l-12 6" fill="#80a9af"/>
+      <rect x="-60" y="26" width="112" height="27" rx="2" fill="#e5eff0"/>
+      <path d="M-59 46H51v6H-59z" fill="#128b7c" stroke="none"/>
+      <path d="M-21 46h42v6h-42z" fill="#fff" stroke="none"/>
+      <path d="M-21 46h42v6h-42z" fill="url(#warning)" stroke="none"/>
+      <path d="M-32 31v10m4-10v10m4-10v10m44-5h23" stroke-width="1.2"/>
+      <circle cx="-49" cy="36" r="4" fill="#fff"/>
+      <path d="M-49 36l2-2"/>
+      <path d="M-50 128v8h12v-8m80 0v8h12v-8" fill="#bdd5d8"/>
+      <path d="M-56 137h24m68 0h24"/>
+    </g>
+  </defs>
+  <rect x="1" y="2" width="404" height="146" fill="url(#grid)" opacity=".8"/>
+  <g stroke="#85a6ab" stroke-width="1">
+    <path d="M20 138h365M23 104h360M118 2v145M286 2v145" stroke-dasharray="4 4"/>
+    <path d="M11 25h10M16 20v10m361 104h10m-5-5v10M6 138h10m-5-5v10M380 25h10m-5-5v10"/>
+  </g>
+  <use href="#press" x="118"/><use href="#press" x="286"/>
+  <g font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle" fill="#11353d">
+    <text x="118" y="41">A</text><text x="286" y="41">B</text>
+  </g>
+  <path d="M18 111l13-6h351l-9 6" fill="#e6f4f4" stroke="#204956" stroke-width="1.6"/>
+  <rect x="13" y="111" width="372" height="17" rx="8.5" fill="#c8dfe2" stroke="#204956" stroke-width="1.6"/>
+  <rect x="16" y="113" width="366" height="13" rx="6" fill="url(#rollers)"/>
+  <use href="#part" x="33" y="110"/><use href="#part" x="118" y="110"/>
+  <use href="#part" x="202" y="110"/><use href="#part" x="286" y="110"/>
+  <use href="#part" x="370" y="110"/>
+  <path d="M194 80l6 5-6 5m10-10 6 5-6 5" stroke="#078570" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

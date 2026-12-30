@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inspection planner · ShiftCheck</title>
+  <meta name="description" content="Compare two inspection rules on a simulated press line. Set a limit, explore 24 shifts and see which defects even a perfect ranking would miss.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="planner.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="./"><img src="mark.svg" width="32" height="32" alt="">ShiftCheck</a>
+      <nav aria-label="Project">
+        <a href="#method">How it works</a>
+        <a lang="zh" href="https://github.com/Senhong-Wang/shiftcheck/blob/main/ZH.md">中文说明</a>
+        <a class="source" href="https://github.com/Senhong-Wang/shiftcheck">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <div class="eyebrow">Simulated press line</div>
+        <h1>Inspection planner</h1>
+        <p>How many of <strong id="defects">216</strong> defects can you catch across <strong id="length">24</strong> shifts?</p>
+      </div>
+      <img src="presses.svg" alt="" width="406" height="150">
+    </div>
+    <noscript>Enable JavaScript to change the limit or <a href="https://github.com/Senhong-Wang/shiftcheck/blob/main/results/budgets.csv">open the budget table</a>.</noscript>
+
+    <div class="dashboard">
+      <section class="controls" aria-label="Inspection settings">
+        <label class="heading" for="budget">Inspections per shift</label>
+        <div class="stepper">
+          <button id="minus" aria-label="Decrease inspections">−</button>
+          <output id="slots" for="budget">8</output>
+          <button id="plus" aria-label="Increase inspections">+</button>
+        </div>
+        <input id="budget" type="range" min="0" max="24" step="1" value="8">
+        <div class="scale" aria-hidden="true">
+          <span>0</span><span>4</span><span>8</span><span>12</span><span>16</span><span>20</span><span>24</span>
+        </div>
+        <fieldset>
+          <legend class="heading">Ranking rule</legend>
+          <div class="switch">
+            <label><input type="radio" name="rule" value="adjusted" checked><span>Adjusted force</span></label>
+            <label><input type="radio" name="rule" value="raw"><span>Raw force</span></label>
+          </div>
+          <p id="rule-note"></p>
+        </fieldset>
+        <div class="compare">
+          <p id="change" aria-live="polite"></p>
+          <button id="compare"><span id="action"></span> <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+
+      <section class="results" aria-label="Inspection results">
+        <dl class="stats" aria-live="polite" aria-atomic="true">
+          <div><dt>Inspections</dt><dd id="checks"></dd></div>
+          <div><dt>Found</dt><dd id="found"></dd></div>
+          <div><dt>Missed</dt><dd id="missed"></dd></div>
+          <div><dt>Best-case misses</dt><dd id="minimum"></dd></div>
+        </dl>
+        <div class="chart-title">
+          <h2>Defects by shift</h2>
+          <div class="key">
+            <span><i class="hit"></i>Found</span>
+            <span><i class="miss"></i>Missed</span>
+          </div>
+        </div>
+        <div class="chart">
+          <div id="grid" aria-hidden="true"></div>
+          <div id="columns" role="radiogroup" aria-label="Inspect a shift" aria-describedby="hint"></div>
+        </div>
+        <div class="readout">
+          <div class="picker">
+            <button id="prev" aria-label="Previous shift">‹</button>
+            <strong id="selected"></strong>
+            <button id="next" aria-label="Next shift">›</button>
+          </div>
+          <span id="details" aria-live="polite"></span>
+        </div>
+        <p id="hint">Select a column or use the arrow keys to inspect a shift.</p>
+      </section>
+    </div>
+
+    <section class="analysis" aria-label="Compare inspection rules">
+      <div>
+        <h2>Missed defects at this limit</h2>
+        <div class="bars">
+          <div><span>Random sample¹</span><div><i></i></div><b id="random-count"></b></div>
+          <div><span>Raw force</span><div><i></i></div><b id="raw-count"></b></div>
+          <div><span>Adjusted force</span><div><i></i></div><b id="adjusted-count"></b></div>
+          <div><span>Perfect ranking</span><div><i></i></div><b id="perfect-count"></b></div>
+        </div>
+        <small>¹ Expected misses when sampling uniformly within each shift.</small>
+      </div>
+      <div class="bound" aria-live="polite">
+        <h2 id="question"></h2>
+        <p id="explanation"></p>
+        <p id="gap"></p>
+      </div>
+    </section>
+
+    <section id="method" aria-labelledby="method-title">
+      <h2 id="method-title">How it works</h2>
+      <p>Two presses produce <span id="parts"></span> simulated parts in shifts 49–72. At the end of each shift,
+        <a href="https://github.com/Senhong-Wang/shiftcheck/blob/main/rank.sql">SQL ranks the parts</a> using force readings.
+        The adjusted rule uses each press’s mean from shifts 1–48. From shift 65 onward, press B’s readings drift up by 65 N.</p>
+      <p>Python checks the selected parts against the simulated labels after ranking. Perfect ranking assumes the inspector already knows
+        which parts are defective. Some defects leave no trace in the force reading. These results apply only to this simulation.</p>
+      <p>The <a href="https://github.com/Senhong-Wang/shiftcheck/blob/main/ml/README.md">logistic regression experiment</a>
+        used exactly eight inspections per shift. The controls above compare the two force rules.</p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span id="seed"></span>
+    <a href="https://github.com/Senhong-Wang/shiftcheck/blob/main/results/budgets.csv">Budget data ↗</a>
+    <a href="https://github.com/Senhong-Wang/shiftcheck#reproduce-the-result">Reproduce ↗</a>
+  </footer>
+</body>
+</html>

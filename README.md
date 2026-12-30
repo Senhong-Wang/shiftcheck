@@ -23,7 +23,7 @@ Two presses have different normal operating forces. The simplest rule sorts by p
 
 Of the 117 misses under the adjusted rule, 44 are unavoidable at this capacity. The remaining 73 measure the gap to perfect ordering. Some defects leave no signal in the force measurement, so that gap is an upper bound on potential improvement.
 
-Increasing the limit from 8 to 12 costs **96 more checks** and catches **18 more defects** with the adjusted rule. [Inspect the full budget sweep](results/budgets.csv) before choosing a cutoff.
+Increasing the limit from 8 to 12 costs **96 more checks** and catches **18 more defects** with the adjusted rule. Even with 288 checks for 216 defects, 15 defects exceed their own shift's limit. [Inspect the full budget sweep](results/budgets.csv) before choosing a cutoff.
 
 ## Would a trained model do better?
 
@@ -45,7 +45,19 @@ python -m unittest -v
 python report.py --check
 ```
 
-The first run prints the table and a sensor drift experiment. Changing the budget or seed only prints a new report. Use `python report.py --write` to rebuild the committed CSVs and SVG from the defaults. [CI](.github/workflows/check.yml) runs the tests and checks those artifacts for changes.
+The first run prints the table and a sensor drift experiment. Changing the budget or seed only prints a new report. Use `python report.py --write` to rebuild the CSVs, SVG and [planner data](docs/data.js) from the defaults.
+
+### Explore the shifts
+
+Open `docs/index.html` in a browser after cloning. Choose **Try 12 per shift**, switch between adjusted and raw force, then select a column with a tap or the arrow keys. Each block represents one defective part. A striped block means the rule missed it. The chart replays the Python audit for each limit from 0 to 24.
+
+The planner works offline. On a web server the address also records the limit, rule and shift for sharing. [CI](.github/workflows/check.yml) regenerates the data and [tests the interface](browser/test_planner.py) against both CSVs. To run these optional checks in a fresh Python 3.12 environment, use
+
+```sh
+python -m pip install -r browser/requirements.txt
+python -m playwright install --only-shell chromium
+python -W error -m unittest -v browser.test_planner
+```
 
 ## How the experiment works
 
